@@ -168,12 +168,15 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .set{display:flex;justify-content:space-between;gap:12px;align-items:center}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#f8e3c2;color:var(--dark);border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.kr .nb{border-radius:.35em;padding:0 .12em;transition:background .08s,color .08s}.kr .nb.on{background:#d92b1c;color:#fffaf0;box-shadow:0 0 0 .1em #d92b1c}.kr .nb.past{color:#1b7a3f}.night .kr .nb.on{background:#ffd062;color:#2a0c0a;box-shadow:0 0 0 .1em #ffd062}.night .kr .nb.past{color:#a4e38f}
+.ask .words .rd{font-size:clamp(26px,6.4vw,34px);line-height:1.55}.krs .rd{font-size:clamp(22px,5.4vw,28px)!important}
+.try{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;text-align:left;background:var(--pan);color:var(--ink);padding:12px 16px}.try>svg{width:40px;height:40px;color:var(--acc);flex:none}.try b{display:block}.try .rd{font-size:22px;color:var(--acc)}
 .shop{background:#d92b1c;color:#fffaf0;margin:0 calc(-1*max(16px,3vw));padding:10px 16px;text-align:center;font-size:17px;line-height:1.5}.shop b{font:500 22px/1.3 Mitr,sans-serif;display:block}.shop span{white-space:nowrap;margin:0 4px}@media(max-width:520px){header .big{font-size:18px}.steps{grid-auto-flow:row!important;grid-template-columns:repeat(8,minmax(0,1fr))!important}}
 </style></head><body>
 <div class="top-bar"><header><button id="back" class="line" data-a="home" hidden>กลับ</button><div class="big" id="ttl">Aroy Dee</div><button id="who" data-a="who">เลือกชื่อ</button><button class="line" data-a="sound">ตั้งค่า</button></header></div>
 <main id="m"><p>กำลังเปิดเกมฝึกฟัง…</p></main>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
-<script src="config.js"></script><script src="data.js"></script>
+<script src="config.js"></script><script src="data.js"></script><script src="timing.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),m=$('m'),dlg=$('dlg');
@@ -183,7 +186,7 @@ const pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- saved state (this device only) ---------- */
 const KEY='aroydee-listen-v1';
-let S={me:'',staff:{},log:[],custom:[],zh:true,py:true,blind:true,rate:1,lr:{},fx:true,night:false,mean:true,voice:0,mix:true,timer:false,cat:'core',qk:'tha',trk:'s'};
+let S={me:'',staff:{},log:[],custom:[],zh:true,py:true,blind:true,rate:1,lr:{},fx:true,kr:true,night:false,mean:true,voice:0,mix:true,timer:false,cat:'core',qk:'tha',trk:'s'};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!(S.av>1)){S.voice=4;S.av=2}S.lr??={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()};
@@ -288,7 +291,7 @@ function clips(v){
     :fetch(DATA.voices[v].f).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})).catch(e=>{buf[v]=undefined;throw e});
 }
 const urls={};
-async function clip(w,v){const k=v+':'+w.n;if(urls[k])return urls[k];const [s,e]=off[v][w.n];let b=buf[v]&&await Promise.race([buf[v].catch(()=>0),0]);if(!b){const q=await fetch(DATA.voices[v].f,{headers:{Range:`bytes=${s}-${e-1}`}});if(!q.ok)throw 0;const d=await q.arrayBuffer();if(q.status===206)return urls[k]=URL.createObjectURL(new Blob([d],{type:'audio/mpeg'}));b=d}return urls[k]=URL.createObjectURL(new Blob([b.slice(s,e)],{type:'audio/mpeg'}))}
+const src=(w,v)=>`audio/c${v+1}/${w.n}.mp3`;
 function voices(){try{devs=speechSynthesis.getVoices().filter(v=>/^(zh|cmn)[-_](cn|hans)/i.test(v.lang))}catch(e){}}
 if('speechSynthesis'in window){voices();try{speechSynthesis.addEventListener('voiceschanged',voices)}catch(e){}}
 const NV=DATA.voices.length,vname=i=>i<NV?'เสียง'+DATA.voices[i].n:'เสียงในเครื่อง '+(devs[i-NV]?.name||'');
@@ -296,7 +299,7 @@ const CLEAR=4;
 function newVoice(auto){const n=NV+devs.length;let v;do v=Math.random()*n|0;while(n>1&&v===S.voice);if(auto){if(lvl()?.c)v=CLEAR;else if(v>=NV||Math.random()<.35)v=CLEAR}S.voice=v;save();return v}
 // iPad and iPhone only allow later automatic sound from a player that was started by a tap
 let un=false;
-const unlock=()=>{if(un)return;un=true;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}if(!A.src){A.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';A.play().catch(()=>{})}};
+const unlock=()=>{if(un)return;un=true;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}if(!A.src){A.src='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';A.play().catch(()=>{})}};
 addEventListener('click',unlock,true);
 const say1=(w,rate,my,v)=>new Promise(async done=>{
   const dev=()=>{
@@ -308,9 +311,9 @@ const say1=(w,rate,my,v)=>new Promise(async done=>{
   if(w.n<0||v>=NV&&devs[v-NV])return dev();
   if(v>=NV)v=0;
   try{
-    const u=await clip(w,v);if(my!==tok)return done(true);
+    const u=src(w,v);KR=null;
     A.onended=()=>done(true);A.onerror=()=>dev();
-    A.src=u;A.defaultPlaybackRate=rate;A.playbackRate=rate;await A.play();A.playbackRate=rate;
+    A.onplaying=()=>{if(my===tok)sing(w,v)};A.src=u;A.defaultPlaybackRate=rate;A.playbackRate=rate;await A.play();A.playbackRate=rate;
   }catch(e){if(my!==tok||e?.name==='AbortError')return done(true);if(e?.name==='NotAllowedError'){toast('แตะปุ่มฟังอีกครั้งเพื่อเปิดเสียง');return done(true)}dev()}
 });
 async function say(ws,rate=rt(),v=S.voice){
@@ -324,7 +327,14 @@ async function say(ws,rate=rt(),v=S.voice){
   }
   document.querySelectorAll('.listen').forEach(b=>b.classList.remove('on'));
 }
-const hush=()=>{tok++;try{A.pause();speechSynthesis.cancel()}catch(e){}};
+// the Thai reading lights up word by word, following the clock of the sound itself
+let KR=null;
+function sing(w,v){const t=window.KT?.[v]?.[w.n];KR=t?{w,t}:null;if(KR)requestAnimationFrame(step)}
+function step(){
+  const k=KR;if(!k)return;const c=A.currentTime*100,end=A.ended||c>=k.t.at(-1)+12;let i=-1;if(!end)while(i+2<k.t.length&&k.t[i+1]<=c+4)i++;
+  document.querySelectorAll('.kr').forEach(e=>{const me=e.dataset.t===k.w.th;[...e.querySelectorAll('.nb:not(.dot)')].forEach((s,j)=>{s.classList.toggle('on',me&&!end&&j===i);s.classList.toggle('past',me&&!end&&j<i)})});
+  if(end||A.paused&&c>0&&A.ended)KR=null;else requestAnimationFrame(step)}
+const hush=()=>{KR=null;tok++;try{A.pause();speechSynthesis.cancel()}catch(e){}};
 let tt;function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4200)}
 
 /* ---------- rewards: short chimes made in the page, flying food, stars ---------- */
@@ -352,7 +362,7 @@ const streak=()=>G.st>1?`<b class="streak"><svg viewBox="0 0 32 32">${ico('fire'
 /* ---------- shared pieces ---------- */
 const RATES=[[.5,'ช้ามาก'],[.7,'ช้า'],[1,'ปกติ'],[1.25,'เร็ว'],[1.5,'เร็วมาก']];if(!RATES.some(x=>x[0]===S.rate))S.rate=1;
 const seg=()=>`<div class="seg" role="group" aria-label="ความเร็วเสียง">${RATES.map(([r,n])=>`<button data-a="rate" data-v="${r}" aria-pressed="${rt()===r}">${n}<small>${r}x</small></button>`).join('')}</div>`;
-const rd=t=>esc(t).split(' ').map(x=>`<span class="nb">${x}</span>`).join(' ');
+const rd=t=>`<span class="kr" data-t="${esc(t)}">${t.split(' ').map(x=>`<span class="nb${x==='·'?' dot':''}">${esc(x)}</span>`).join(' ')}</span>`;
 const words=(w,o={})=>`<div class="words">${o.zh??S.zh?`<div class="zh" lang="zh-CN">${esc(w.zh)}</div>`:''}${o.py??S.py?`<div class="py" lang="zh-Latn">${esc(w.py)}</div>`:''}<div class="rd">${rd(w.th)}</div>${o.mean===false?'':`<div class="mean">${esc(w.t)}</div>`}</div>`;
 const li=w=>`<div class="li">${pic(w)}<div>${S.zh?`<div class="zh" lang="zh-CN">${esc(w.zh)}</div>`:''}${S.py?`<div class="py">${esc(w.py)}</div>`:''}<b>${rd(w.th)}</b><div>${esc(w.t)}</div></div><button data-a="one" data-id="${esc(w.id)}" aria-label="ฟัง ${esc(w.t)}">${SPK}</button></div>`;
 const tog=(k,n)=>`<button data-a="tog" data-k="${k}" aria-pressed="${!!S[k]}">${n}</button>`;
@@ -383,6 +393,7 @@ function home(){
   hush();G=null;show('home');
   m.innerHTML=`<div class="home">${scene()}<div class="shop"><b>Aroy Dee Pattaya</b> <span>✿Original Since 2011</span> <span lang="zh-CN">✿2011年创始老店</span> <span lang="zh-CN">★仅此一家</span></div>
   <div class="hey">${mas()}<div><h1>${S.me?'สวัสดี '+esc(S.me):'สวัสดีทีมอร่อยดี'}</h1><p>${pick(HEY)}</p></div></div>
+  <button class="try" data-a="try">${SPK}<span><b>แตะลองเสียง</b><span class="rd">${rd(BY.greet1.th)}</span></span></button>
   ${strip()}
   <div class="modes">
   <button data-a="course"><svg viewBox="0 0 32 32">${ico('trophy')}</svg><span><b>เรียนตาม Level</b>${S.me?esc(S.me)+' ผ่านแล้ว '+done(S.me)+' จาก '+LV().length+' Level':'เลือกชื่อ แล้วไล่จากง่ายไปยากจนจบหลักสูตร'}</span></button>
@@ -493,16 +504,16 @@ function clock(sec,end){clearInterval(tick);const b=$('tb');if(!S.timer||!b)retu
 function drawQ(){
   const {q,done}=G,{k,ws}=q,w=ws[0],ex=G.lv!=null,h=G.hint,rx=k==='read',one=ws.length<2,open=!S.blind&&!ex&&k==='pic';
   const th=k==='tha',hid=th&&LONG.includes(w.c)&&!G.pk&&!done;
-  const HT=th?['คำใบ้ 1: ฟังช้าๆ','คำใบ้ 2: ตัวจีน พินอิน']:k==='read'?['คำใบ้ 1: พินอิน','คำใบ้ 2: คำอ่านไทย']:k==='hear'?['คำใบ้ 1: คำอ่านไทย','คำใบ้ 2: พินอิน']:['คำใบ้ 1: คำอ่านไทย','คำใบ้ 2: ตัวจีน พินอิน'];
+  const kr=S.kr&&!rx&&one&&!(ex&&G.trk==='o');const HT=th||kr&&k!=='hear'?['คำใบ้ 1: ฟังช้าๆ','คำใบ้ 2: ตัวจีน พินอิน']:k==='read'?['คำใบ้ 1: พินอิน','คำใบ้ 2: คำอ่านไทย']:k==='hear'?['คำใบ้ 1: คำอ่านไทย','คำใบ้ 2: พินอิน']:['คำใบ้ 1: คำอ่านไทย','คำใบ้ 2: ตัวจีน พินอิน'];
   const clue=rx?`<div class="words"><div class="zh" lang="zh-CN" style="font-size:clamp(36px,8vw,60px)">${esc(w.zh)}</div>${h?`<div class="py">${esc(w.py)}</div>`:''}${h>1?`<div class="rd">${rd(w.th)}</div>`:''}</div>`
     :th?`${hid?'<button data-a="peek">ดูรูปใบ้</button>':''}${words(w,{zh:h>1||!ex&&S.zh,py:h>1||!ex&&S.py,mean:false})}`
-    :one&&(open||h)?(k==='hear'?`<div class="words"><div class="rd">${rd(w.th)}</div>${h>1?`<div class="py">${esc(w.py)}</div>`:''}</div>`:words(w,{zh:h>1||open&&S.zh,py:h>1||open&&S.py,mean:false})):`<p style="text-align:center">${k==='combo'?'ลูกค้าสั่ง 3 อย่าง อะไรบ้าง':'ลูกค้าพูดว่าอะไร'}</p>`;
+    :one&&(open||h||kr)?(k==='hear'?`<div class="words"><div class="rd">${rd(w.th)}</div>${h>1?`<div class="py">${esc(w.py)}</div>`:''}</div>`:words(w,{zh:h>1||open&&S.zh,py:h>1||open&&S.py,mean:false})):`<p style="text-align:center">${k==='combo'?'ลูกค้าสั่ง 3 อย่าง อะไรบ้าง':'ลูกค้าพูดว่าอะไร'}</p>`;
   const face=c=>k==='pic'?pic(c[0])+`<span>${esc(c[0].t)}</span>`:k==='hear'?`<span class="zh" lang="zh-CN">${esc(c[0].zh)}</span>${done?`<span>${esc(c[0].t)}</span>`:''}`:`<span>${c.map(x=>esc(x.t)).join(' + ')}</span>${done&&rx?`<span class="zh" lang="zh-CN" style="font-size:20px">${esc(c[0].zh)}</span>`:''}`;
   m.innerHTML=`<div class="top"><b>ข้อ ${G.i+1}/${G.qs.length}</b><div class="bar"><i id="tb" ${S.timer&&!done?'':'hidden'}></i></div>${streak()}<b>ถูก ${G.ok}</b></div>
   <div class="play"><section class="ask ${th&&!hid?'th':''}">${th&&!hid?`<div class="big-pic ${done?'sm':''}">${pic(w)}</div>`:''}${rx&&!done?'':`<button class="listen" data-a="again">${SPK}${done?'ฟังอีกครั้ง':'ฟังซ้ำ'}</button>${done||!ex||!LV(G.trk)[G.lv].x?seg():`<p class="note" style="text-align:center">ความเร็ว ${rt()}x</p>`}`}
   ${done?`<div class="say">${mas(G.right?'yay':'oops')}<div class="msg ${G.right?'good':'bad'}">${G.right?G.pr+(G.st>2?' ถูกติดกัน '+G.st+' ข้อ':S.timer&&!G.late?' ไวด้วย':''):G.no+' คำตอบคือ'}</div></div>${one?words(w):''}<div class="row">${G.right||!one?'':`<button data-a="one" data-id="${esc(G.sel[0].id)}" style="flex:1">ฟังเทียบ “${esc(G.sel[0].t)}”</button>`}<button class="pri" id="next" data-a="next" style="flex:1;min-height:64px;font-size:21px">${G.i+1<G.qs.length?'ข้อต่อไป':'ดูคะแนน'}</button></div>${one?'':`<div class="tick">${ws.map(li).join('')}</div>`}`
   :`${clue}<p id="clk" class="note" style="text-align:center"></p><div class="row">${ex?'':`<button data-a="hint" style="flex:1" ${h>2?'disabled':''}>${[...HT,'คำใบ้ 3: ตัด 2 ข้อที่ผิด','ใช้คำใบ้ครบแล้ว'][h]}</button>`}${rx?'':'<button data-a="rv" style="flex:1">สุ่มเสียงพูด</button>'}</div>`}
-  ${k==='pic'||th&&!ex||done?`<div class="row tg">${ex||th?'':tog('blind','ฟังเพียวๆ')}${tog('zh','ตัวจีน')}${tog('py','พินอิน')}</div>`:''}</section>
+  ${k==='pic'||k==='hear'&&!ex||th&&!ex||done?`<div class="row tg">${th?'':tog('kr','คำอ่านไทย')}${tog('zh','ตัวจีน')}${tog('py','พินอิน')}</div>`:''}</section>
   <section class="ch ${k==='pic'?'':'txt'} ${one&&k!=='sent'&&!th?'':'one'}">${G.ch.map((c,i)=>`<button data-a="ans" data-i="${i}" class="${done?(c===ws?'good':c===G.sel?'bad':''):G.out.includes(c)?'out':''}" ${done?'disabled style="opacity:1"':''}>${face(c)}</button>`).join('')}</section></div>`;
 }
 /* rush */
@@ -533,7 +544,7 @@ function drawR(){
   <div class="play"><section class="ask"><div class="table">${FACE(G.i)}<div><h2>โต๊ะ ${G.no} สั่ง ${G.o.length} อย่าง</h2><div class="dots" aria-label="จิ้มถูกแล้ว ${G.got.length}">${G.o.map((_,i)=>`<i class="${i<G.got.length?'on':''}"></i>`).join('')}</div></div></div>
   <button class="listen" data-a="again">${SPK}ฟังออเดอร์ซ้ำ</button>${seg()}
   ${d?`<div class="say">${mas(G.err.length?'hi':'yay')}<div class="msg ${G.err.length?'':'good'}">${G.err.length?'ครบแล้ว จิ้มเกินไป '+G.err.length+' ครั้ง':'เสิร์ฟถูกทุกอย่าง'}</div></div><button class="pri" data-a="next" style="min-height:64px;font-size:21px">${G.i<7?'โต๊ะต่อไป':'ปิดร้าน ดูคะแนน'}</button><div class="tick">${G.o.map(li).join('')}</div>`
-  :`<p id="clk" class="note" role="status" style="text-align:center">${G.hintR?G.o.map(w=>esc(w.th)).join(' · '):''}</p><div class="row"><button data-a="hintr" style="flex:1">คำใบ้: คำอ่านไทย</button><button data-a="rv" style="flex:1">สุ่มเสียงพูด</button></div>`}</section>
+  :`<p id="clk" class="note" role="status" style="text-align:center"></p>${G.hintR||S.kr?`<div class="words krs">${G.o.map(w=>`<div class="rd">${rd(w.th)}</div>`).join('')}</div>`:''}<div class="row"><button data-a="hintr" style="flex:1">คำใบ้: ฟังช้าๆ</button><button data-a="rv" style="flex:1">สุ่มเสียงพูด</button></div>`}</section>
   <section class="ch six">${G.tiles.map(c=>`<button data-a="tap" data-id="${esc(c.id)}" class="${G.got.includes(c)?'good':''}" ${d||G.got.includes(c)?'disabled style="opacity:1"':''}>${pic(c)}<span>${esc(c.t)}</span></button>`).join('')}</section></div>`;
 }
 /* end */
@@ -586,7 +597,7 @@ function who(){
 }
 function sound(){
   const all=[...Array(NV+devs.length).keys()];
-  dlg.innerHTML=`<h2>ตั้งค่า</h2><div class="stack">${seg()}<button data-a="rv">สุ่มเสียงพูด</button>${all.map(i=>`<button data-a="voice" data-v="${i}" aria-pressed="${S.voice===i}">${esc(vname(i))}</button>`).join('')}<button data-a="tog" data-k="mix" aria-pressed="${S.mix}">เปลี่ยนคนพูดเองทุกข้อ: ${S.mix?'เปิด':'ปิด'}</button><button data-a="tog" data-k="fx" aria-pressed="${S.fx}">เสียงตอนตอบถูก: ${S.fx?'เปิด':'ปิด'}</button><button data-a="tog" data-k="night" aria-pressed="${S.night}">สีเข้ม สำหรับที่มืด: ${S.night?'เปิด':'ปิด'}</button><h2 style="margin:8px 0 0">การแสดงผล</h2><div class="row">${tog('blind','ฟังเพียวๆ')}${tog('zh','ตัวจีน')}${tog('py','พินอิน')}</div><p class="note">ทุกเสียงเป็นจีนกลางมาตรฐาน ต่างกันที่คนพูด</p><button class="line" data-a="close">ปิด</button></div>`;if(!dlg.open)dlg.showModal();
+  dlg.innerHTML=`<h2>ตั้งค่า</h2><div class="stack">${seg()}<button data-a="rv">สุ่มเสียงพูด</button>${all.map(i=>`<button data-a="voice" data-v="${i}" aria-pressed="${S.voice===i}">${esc(vname(i))}</button>`).join('')}<button data-a="tog" data-k="mix" aria-pressed="${S.mix}">เปลี่ยนคนพูดเองทุกข้อ: ${S.mix?'เปิด':'ปิด'}</button><button data-a="tog" data-k="fx" aria-pressed="${S.fx}">เสียงตอนตอบถูก: ${S.fx?'เปิด':'ปิด'}</button><button data-a="tog" data-k="night" aria-pressed="${S.night}">สีเข้ม สำหรับที่มืด: ${S.night?'เปิด':'ปิด'}</button><h2 style="margin:8px 0 0">การแสดงผล</h2><div class="row">${tog('kr','คำอ่านไทย')}${tog('zh','ตัวจีน')}${tog('py','พินอิน')}</div><p class="note">ทุกเสียงเป็นจีนกลางมาตรฐาน ต่างกันที่คนพูด</p><button class="line" data-a="close">ปิด</button></div>`;if(!dlg.open)dlg.showModal();
 }
 const theme=()=>document.documentElement.classList.toggle('night',!!S.night);theme();
 const redraw=()=>{theme();if(dlg.open){if(dlg.querySelector('.seg'))sound();if(V==='quiz'||V==='rush')redrawGame();else if(V==='deck')cards();return}
@@ -596,6 +607,7 @@ function redrawGame(){const s=$('tb')?.style.transform,c=$('clk')?.textContent;V
 const cw=()=>G.k==='quiz'?G.q.ws:G.o;
 const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=-1;dc='all';dq='';deck()},owner,
  lvgo:d=>lvgo(+d.v),lvcards:d=>{dl=+d.v;dc='all';dq='';deck()},swap:()=>{want=true;who()},who,sound,
+ try:()=>{say(BY.greet1,.7);toast('ถ้าไม่ได้ยิน ให้เพิ่มเสียงเครื่อง และปิดโหมดเงียบ')},
  code:()=>{const c=$('cd').value.trim().toLowerCase();if(!c)return;S.code=c;keep();dlg.close();online()},
  close:()=>{want=false;dlg.close()},
  cat:d=>{S.cat=d.v;save();const y=scrollY;quizset();scrollTo(0,y)},
@@ -623,7 +635,7 @@ const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=
  addme:()=>{const n=$('nm').value.replace(/^[=+\-@'\s]+/,'').trim();if(!n)return $('nm').focus();S.me=n;S.staff[n]??=blank();named()}};
 function named(){S.trk=Object.keys(S.staff[S.me]?.ow||{}).length&&!Object.keys(S.staff[S.me]?.lv||{}).length?'o':'s';save();dlg.close();$('who').textContent=S.me;if(want||V==='course')course();else if(V==='home')home();else if(V==='owner')owner();else if(V==='board')board(1);want=false}
 dlg.addEventListener('close',()=>{want=false});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(!['ans','tap','poke','one','again','rate'].includes(b.dataset.a))FX.pop();ACT[b.dataset.a]?.(b.dataset,b)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(!['ans','tap','poke','try','one','again','rate'].includes(b.dataset.a))FX.pop();ACT[b.dataset.a]?.(b.dataset,b)}});
 addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')ACT.addme()});
 
 load();
@@ -631,6 +643,6 @@ const start=d=>{home();if(d?.v==='deck')deck();if(d?.v==='owner'){owner()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:V}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
 online();
-setTimeout(()=>clips(CLEAR).catch(()=>{}),2500);
+
 }
 </script></body></html>
