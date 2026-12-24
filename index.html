@@ -170,7 +170,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .shop{background:#d92b1c;color:#fffaf0;margin:0 calc(-1*max(16px,3vw));padding:10px 16px;text-align:center;font-size:17px;line-height:1.5}.shop b{font:500 22px/1.3 Mitr,sans-serif;display:block}.shop span{white-space:nowrap;margin:0 4px}@media(max-width:520px){header .big{font-size:18px}.steps{grid-auto-flow:row!important;grid-template-columns:repeat(8,minmax(0,1fr))!important}}
 </style></head><body>
-<div class="top-bar"><header><button id="back" class="line" data-a="home" hidden>กลับ</button><div class="big" id="ttl">Aroy Dee Pattaya</div><button id="who" data-a="who">เลือกชื่อ</button><button class="line" data-a="sound">ตั้งค่า</button></header></div>
+<div class="top-bar"><header><button id="back" class="line" data-a="home" hidden>กลับ</button><div class="big" id="ttl">Aroy Dee</div><button id="who" data-a="who">เลือกชื่อ</button><button class="line" data-a="sound">ตั้งค่า</button></header></div>
 <main id="m"><p>กำลังเปิดเกมฝึกฟัง…</p></main>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script src="config.js"></script><script src="data.js"></script>
@@ -378,7 +378,7 @@ function board(again){
 
 /* ---------- screens ---------- */
 let V='home',G=null,tick;
-function show(v,t){V=v;clearInterval(tick);$('back').hidden=v==='home';$('ttl').textContent=t||'Aroy Dee Pattaya';$('who').textContent=S.me||'เลือกชื่อ';scrollTo(0,0)}
+function show(v,t){V=v;clearInterval(tick);$('back').hidden=v==='home';$('ttl').textContent=t||'Aroy Dee';$('who').textContent=S.me||'เลือกชื่อ';scrollTo(0,0)}
 function home(){
   hush();G=null;show('home');
   m.innerHTML=`<div class="home">${scene()}<div class="shop"><b>Aroy Dee Pattaya</b> <span>✿Original Since 2011</span> <span lang="zh-CN">✿2011年创始老店</span> <span lang="zh-CN">★仅此一家</span></div>
