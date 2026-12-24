@@ -170,6 +170,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .fire{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}.ic{width:48px;height:48px;padding:0!important;display:grid;place-items:center;flex:none}.ic svg{width:26px;height:26px}.top-bar #mus[aria-pressed=true]{background:#ffe14d;color:#a31a0e;box-shadow:none}
 .notme{margin:0 0 12px}
+.wk{background:var(--pan);border-radius:22px;padding:14px 16px;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.wk b{display:block;font-size:19px}.wk span{color:var(--dim)}
 .scene{max-height:none!important}@media(min-width:700px){.scene{aspect-ratio:1400/446;background-position:50% 0}}@media(min-width:1240px){.scene{border-radius:0!important}.shop{margin:0!important;border-radius:0 0 24px 24px}}
 .kr .nb{border-radius:.35em;padding:0 .12em;transition:background .08s,color .08s}.kr .nb.on{background:#d92b1c;color:#fffaf0;box-shadow:0 0 0 .1em #d92b1c}.kr .nb.past{color:#1b7a3f}.night .kr .nb.on{background:#ffd062;color:#2a0c0a;box-shadow:0 0 0 .1em #ffd062}.night .kr .nb.past{color:#a4e38f}
 .ask .words .rd{font-size:clamp(26px,6.4vw,34px);line-height:1.55}.krs .rd{font-size:clamp(22px,5.4vw,28px)!important}
@@ -227,7 +228,7 @@ async function online(){
     for(const n of new Set([...Object.keys(j.staff),...Object.keys(S.staff)])){const c=S.staff[n]?diff(S.staff[n],o?.loc[n]||S.snap[n]):{};
       if(j.staff[n])now[n]=plus(j.staff[n],c);else if(n===ANON||!S.snap[n]&&!o?.loc[n]||Object.keys(c).length)now[n]=S.staff[n]}
     S.staff=now;S.snap=j.staff;S.out=null;if(S.me&&!now[S.me])S.me='';keep();net='';ok=1;
-    if(!dlg.open){if(V==='home'){home();if(!S.me)who()}else if(V==='board')board(1);else if(V==='course'&&S.me)course();else if(V==='owner')owner()}
+    if(!dlg.open){if(V==='home'){home();if(!S.me)who()}else if(V==='board')board(1);else if(V==='course'&&S.me)course();else if(V==='owner')owner();else if(V==='weak'&&!talking)weakp(1)}
   }catch(e){net='off'}
   busy=0;clearTimeout(pt);if(again){again=0;online()}else if(!ok)pt=setTimeout(online,20000);else push();
 }
@@ -407,7 +408,7 @@ const words=(w,o={})=>`<div class="words">${o.zh??S.zh?`<div class="zh" lang="zh
 const li=w=>`<div class="li">${pic(w)}<div>${S.zh?`<div class="zh" lang="zh-CN">${esc(w.zh)}</div>`:''}${S.py?`<div class="py">${esc(w.py)}</div>`:''}<b>${rd(w.th)}</b><div>${esc(w.t)}</div></div><button data-a="one" data-id="${esc(w.id)}" aria-label="ฟัง ${esc(w.t)}">${SPK}</button></div>`;
 const tog=(k,n)=>`<button data-a="tog" data-k="${k}" aria-pressed="${!!S[k]}">${n}</button>`;
 const me=()=>S.me||'ยังไม่ระบุชื่อ';
-function rec(mode,w,ok){const s=S.staff[me()]??=blank();s.n++;if(ok)s.ok++;else s.miss[w.id]=(s.miss[w.id]||0)+1;if(ok&&s.miss[w.id]&&--s.miss[w.id]===0)delete s.miss[w.id];s.last=Date.now();save()}
+function rec(mode,w,ok){const s=S.staff[me()]??=blank();s.n++;if(ok)s.ok++;else s.miss[w.id]=Math.min(6,(s.miss[w.id]||0)+2);if(ok&&s.miss[w.id]&&--s.miss[w.id]===0)delete s.miss[w.id];s.last=Date.now();save()}
 function endRound(mode,ok,n,sec){S.log.push({t:Date.now(),who:me(),mode,ok,n,sec});if(S.log.length>1000)S.log.shift();save()}
 
 /* ---------- scoreboard: 1 point a right answer, 10 points a level passed ---------- */
@@ -423,7 +424,7 @@ function board(again){
   if(!again){hush();G=null;online()}show('board','อันดับคะแนน');const l=rank(),top=l[0]?.p||0,sum=l.reduce((a,x)=>a+x.p,0);
   m.innerHTML=`${ban('front.jpg',88)}<section class="lead"><svg viewBox="0 0 32 32" aria-hidden="true">${ico('trophy')}</svg><div><h2>${lead(l)?esc(lead(l))+' นำอยู่':'ใครจะได้ที่ 1'}</h2><p>${lead(l)?top+' คะแนน':'เริ่มเล่น Level 1 ได้เลย'}</p></div><div class="all"><span>คะแนนรวมทั้งร้าน</span><b class="big">${sum}</b></div></section>
   <ol class="rank">${l.map(x=>{const s=S.staff[x.n];return`<li class="${x.n===S.me?'me':''} ${x.p?'':'zero'}"><div class="md">${x.p?medal(x.k):'<i>-</i>'}</div><div class="who"><b>${esc(x.n)}</b><div class="rb"><i style="width:${top?x.p/top*100:0}%"></i></div><span>${s.n?`ตอบถูก ${s.ok} จาก ${s.n} ข้อ · ผ่าน ${done(x.n,'s')+done(x.n,'o')} Level${x.k>1&&x.p?' · ตามที่ 1 อยู่ '+(top-x.p):''}`:'ยังไม่ได้เล่น'}</span></div><b class="big">${x.p}</b></li>`}).join('')}</ol>
-  <p class="note">ตอบถูกข้อละ 1 คะแนน ผ่าน Level ใหม่ได้เพิ่ม 10 คะแนน</p><p class="note">${netNote()}</p><div class="foot"><button class="pri" data-a="course">เล่นเก็บคะแนน</button><button class="line" data-a="owner">ดูรายละเอียดแต่ละ Level</button></div>`;
+  <p class="note">ตอบถูกข้อละ 1 คะแนน ผ่าน Level ใหม่ได้เพิ่ม 10 คะแนน</p><p class="note">${netNote()}</p><div class="foot"><button class="pri" data-a="course">เล่นเก็บคะแนน</button><button class="line" data-a="weakp">ใครยังไม่แม่นคำไหน</button><button class="line" data-a="owner">ดูรายละเอียดแต่ละ Level</button></div>`;
 }
 
 /* ---------- screens ---------- */
@@ -434,13 +435,14 @@ function home(){
   m.innerHTML=`<div class="home">${scene()}<div class="shop"><b>Aroy Dee Pattaya</b> <span>✿Original Since 2011</span> <span lang="zh-CN">✿2011年创始老店</span> <span lang="zh-CN">★仅此一家</span></div>
   <div class="hey">${mas()}<div><h1>${S.me?'สวัสดี '+esc(S.me):'สวัสดีทีมอร่อยดี'}</h1><p>${pick(HEY)}</p></div></div>${S.me?`<button class="line notme" data-a="who">ไม่ใช่ ${esc(S.me)}? แตะเปลี่ยนชื่อ</button>`:'<button class="pri notme" data-a="who">แตะเลือกชื่อก่อนเล่น</button>'}
   <button class="try" data-a="try">${SPK}<span><b>แตะลองเสียง</b><span class="rd">${rd(BY.greet1.th)}</span></span></button>
+  ${S.me&&weakW().length?`<div class="wk"><div><b>คำที่ ${esc(S.me)} ยังไม่แม่น ${weakW().length} คำ</b><span>${weakW().slice(0,3).map(w=>esc(w.t)).join(', ')}</span></div><div class="row"><button data-a="wloop">ฟังวนให้จำ</button><button class="pri" data-a="wquiz">ฝึกคำพวกนี้</button></div></div>`:''}
   ${strip()}
   <div class="modes">
   <button data-a="course"><svg viewBox="0 0 32 32">${ico('trophy')}</svg><span><b>เรียนตาม Level</b>${S.me?esc(S.me)+' ผ่านแล้ว '+done(S.me)+' จาก '+LV().length+' Level':'เลือกชื่อ แล้วไล่จากง่ายไปยากจนจบหลักสูตร'}</span></button>
   <button data-a="quizset"><svg viewBox="0 0 32 32">${ico('headphone')}</svg><span><b>ฟังแล้วจิ้ม</b>ดูรูป ฟังเสียง เลือกคำแปลไทย รอบละ 10 ข้อ</span></button>
   <button data-a="rushset"><svg viewBox="0 0 32 32">${ico('steaming-bowl')}</svg><span><b>รับออเดอร์ด่วน</b>ลูกค้าสั่งรวดเดียว จิ้มให้ครบ 8 โต๊ะ</span></button>
   <button data-a="deck"><svg viewBox="0 0 32 32">${ico('open-book')}</svg><span><b>การ์ดภาพหน้าเมนู</b>แตะรูปเพื่อฟัง ครบ ${W.length} คำและประโยค</span></button></div>
-  <div class="foot"><button class="line" data-a="owner">รายละเอียดแต่ละ Level</button></div></div>`;
+  <div class="foot"><button class="line" data-a="weakp">ใครยังไม่แม่นคำไหน</button><button class="line" data-a="owner">รายละเอียดแต่ละ Level</button></div></div>`;
 }
 // น้องพริก, the mascot. mood: hi, yay, oops
 function mas(mood='hi',cls=''){
@@ -495,6 +497,10 @@ o:{name:'คอร์สอ่านและฟัง',key:'ow',grad:'gradO',lv
  {id:4,t:'ฟังแล้วเลือกตัวจีน คำหน้าร้าน',w:SHOP,k:'hear',n:15,x:1},{id:5,t:'ฟังแล้วเลือกตัวจีน เครื่องดื่ม',w:['drink','beer'],k:'hear',n:15,x:1},{id:6,t:'ฟังแล้วเลือกตัวจีน อาหารไทย',w:THAI,k:'hear',n:15,x:1},{id:7,t:'ฟังแล้วเลือกตัวจีน ปลา ของทอด ฝรั่ง พิซซ่า',w:WEST,k:'hear',n:15,x:1},
  {id:8,t:'ฟังทั้งประโยค',w:['order'],k:'sent',n:12,x:1},{id:11,t:'ประโยคยาว สั่งอาหาร ขอช่วย',w:['long1','long2'],k:'sent',n:15,x:1},{id:9,t:'ออเดอร์รวม 3 อย่าง',w:null,k:'combo',n:10,x:1},{id:12,t:'ประโยคยาว พูดเร็ว',w:['order','long1','long2'],k:'sent',n:15,x:1.25},{id:13,t:'ประโยคยาว พูดเร็วมาก',w:['long1','long2'],k:'sent',n:15,x:1.5},{id:10,t:'สอบจบ ทุกคำในเมนู',w:null,k:'mix',n:20,x:1.25}]}};
 const LV=(t=S.trk)=>TR[t].lv,lvN=(i,t)=>LV(t)[i].n,need=(i,t)=>Math.ceil(lvN(i,t)*.8);
+const weakW=(n=S.me)=>Object.entries(S.staff[n]?.miss||{}).sort((a,b)=>b[1]-a[1]).map(([i])=>BY[i]).filter(Boolean);
+// up to k weak words spread through a list of n questions
+function mixWeak(list,n,k,extra){const a=weakW(),ins=a.filter(w=>list.includes(w)),wk=[...ins,...(extra?a.filter(w=>!list.includes(w)&&w.n>=0):[])].slice(0,k),rest=list.filter(w=>!wk.includes(w)),o=rest.slice(0,Math.max(0,n-wk.length));
+  shuf(wk).forEach((w,i)=>o.splice(Math.min(o.length,1+i*3),0,w));return o.slice(0,n)}
 const lvPool=(i,t)=>{const l=LV(t)[i];return W.filter(w=>w.n>=0&&(!l.w||l.w.includes(w.c)||l.w.includes(w.zh)))};
 const res=(n,i,t=S.trk)=>S.staff[n]?.[TR[t].key]?.[LV(t)[i].id];
 const won=(n,i,t=S.trk)=>res(n,i,t)?.at;
@@ -511,7 +517,7 @@ function course(){
   <div class="lv">${LV().map(({t,x,id},i)=>{const r=res(n,i),w=won(n,i),lock=now>=0&&i>now;return`<article class="${w?'won':lock?'lock':'now'}"><div class="no"><svg viewBox="0 0 32 32" aria-hidden="true">${ico(BADGE[S.trk][id])}</svg></div><div><h3>Level ${i+1}</h3><div>${t}</div><div class="note">${w?'ผ่านแล้ว ดีที่สุด '+r.best+'/'+lvN(i):lock?'ผ่าน Level '+i+' ก่อน':r?'ลองแล้ว '+r.tries+' รอบ ดีที่สุด '+r.best+'/'+lvN(i):lvN(i)+' ข้อ'+(x?' ความเร็ว '+x+'x':'')}</div></div>${lock?'':`<div class="row"><button class="line" data-a="lvcards" data-v="${i}">ดูการ์ดก่อน</button><button class="${w?'':'pri'}" data-a="lvgo" data-v="${i}">${w?'เล่นอีก':'เริ่มสอบ'}</button></div>`}</article>`}).join('')}</div>`;
 }
 function lvgo(i){
-  const l=LV()[i],p=shuf(lvPool(i)),q=k=>({k,ws:k==='combo'?combo():[p.pop()]});
+  const l=LV()[i],p=(l.k==='combo'?shuf(lvPool(i)):mixWeak(shuf(lvPool(i)),l.n,3,S.trk==='s')).reverse(),q=k=>({k,ws:k==='combo'?combo():[p.pop()]});
   const ks=[...Array(l.n)].map((_,j)=>l.k==='duo'?(LONG.includes(p[p.length-1-j]?.c)||j%2===0?'tha':'pic'):l.k==='mix'?['read','hear','sent','combo'][j%4]:l.k);
   G={k:'quiz',p0:pts(me()),lv:i,trk:S.trk,qs:ks.map(q),i:0,ok:0,fast:0,bad:[],t0:Date.now()};ask()}
 const lvl=()=>G?.lv!=null?LV(G.trk)[G.lv]:null;
@@ -529,7 +535,7 @@ function alike(w,n){
 }
 function quiz(){
   const p=shuf(pool());if(!p.length)return quizset();
-  G={k:'quiz',p0:pts(me()),qs:p.slice(0,10).map(w=>({k:S.qk,ws:[w]})),i:0,ok:0,fast:0,bad:[],t0:Date.now()};ask();
+  G={k:'quiz',p0:pts(me()),qs:S.cat==='weak'?[...p.slice(0,8).map(w=>({k:'tha',ws:[w]})),...shuf(p.slice(0,8)).map(w=>({k:'pic',ws:[w]}))]:mixWeak(p,10,4).map(w=>({k:S.qk,ws:[w]})),i:0,ok:0,fast:0,bad:[],t0:Date.now()};ask();
 }
 const combo=()=>{const d=pick(W.filter(w=>THAI.includes(w.c)&&w.c!=='meat'&&w.c!=='best'&&w.zh!=='米饭')),a=pick(W.filter(w=>w.c==='spice')),b=pick(W.filter(w=>w.c==='drink'&&DRINK.test(w.zh)));return[d,a,b]};
 function ask(){
@@ -562,7 +568,7 @@ const DISH=['best','rice','stir','soup','salad'];
 const DRINK=/茶|咖啡|拿铁|巧克力|冰沙|美式$/;
 function order(n){
   const g=c=>pick(W.filter(w=>w.c===c)),d=()=>pick(W.filter(w=>w.c===pick(DISH)&&w.pic[0]==='#'&&!/茶|冰沙|几|熟|早餐/.test(w.zh))),dr=()=>pick(W.filter(w=>(w.c==='drink'||w.c==='best')&&DRINK.test(w.zh)));
-  if(n<2)return[g(pick(TP)()[0])];
+  if(n<2){const z=weakW().filter(w=>w.pic&&w.n>=0);return[z.length?pick(z):g(pick(TP)()[0])]}
   if(n<5)return pick([()=>[d(),g('spice')],()=>[dr(),g('sweet')],()=>[g('noodle'),g('spice')],()=>[BY.pay1,pick([BY.pay3,BY.pay4,BY.pay5])],()=>[BY.change2,BY.change3],()=>shuf(W.filter(w=>w.c==='table')).slice(0,2)])();
   return pick([()=>[d(),g('spice'),dr()],()=>[d(),dr(),g('sweet')],()=>[g('noodle'),g('spice'),g('table')],()=>[d(),g('spice'),g('table')]])();
 }
@@ -613,6 +619,14 @@ function cards(){
   $('dk').innerHTML=l.map(w=>`<article class="card" data-w="${esc(w.id)}"><button class="face" data-a="one" data-id="${esc(w.id)}">${pic(w)}${words(w,{mean:S.mean})}</button>${S.mean?'':`<button data-a="tr" data-id="${esc(w.id)}">แปลไทย</button>`}<div class="sp">${RATES.filter((_,i)=>i&&i!==3).map(([r,n])=>`<button data-a="one" data-id="${esc(w.id)}" data-r="${r}">${n}</button>`).join('')}</div></article>`).join('')||'<p>ไม่พบคำนี้ ลองพิมพ์คำอื่น</p>';
 }
 /* owner */
+function weakp(again){
+  if(!again){hush();G=null;online()}show('weak','คำที่ยังไม่แม่น');const P=Object.keys(S.staff).filter(n=>n!==ANON),n={};for(const p of P)for(const w of weakW(p))(n[w.id]??=[]).push(p);
+  const both=Object.entries(n).filter(x=>x[1].length>1).sort((a,b)=>b[1].length-a[1].length),has=P.filter(p=>weakW(p).length).sort((a,b)=>(b===S.me)-(a===S.me)||weakW(b).length-weakW(a).length),ok=P.filter(p=>!weakW(p).length&&S.staff[p].n),no=P.filter(p=>!S.staff[p].n);
+  m.innerHTML=`<section class="box"><h2>คำที่ยังไม่แม่นของแต่ละคน</h2><p>คำที่ตอบผิดจะมาอยู่ที่นี่ และกลับมาถามบ่อยขึ้นเมื่อคนนั้นเล่น ตอบถูกซ้ำจนแม่นแล้วจะหายไปเอง</p></section>
+  ${both.length?`<section class="box"><h2>พลาดกันหลายคน</h2>${both.map(([i,p])=>li(BY[i])+`<p class="note">${p.map(esc).join(', ')}</p>`).join('')}</section>`:''}
+  ${has.map(p=>`<section class="box"><div class="set"><h2>${esc(p)} ${weakW(p).length} คำ</h2><button data-a="wloop" data-v="${esc(p)}">ฟังวนให้จำ</button></div><div class="tick">${weakW(p).map(li).join('')}</div></section>`).join('')||'<section class="box"><p>ยังไม่มีคำที่พลาด</p></section>'}
+  ${ok.length?`<p class="note">ไม่มีคำค้าง: ${ok.map(esc).join(', ')}</p>`:''}${no.length?`<p class="note">ยังไม่ได้เล่น: ${no.map(esc).join(', ')}</p>`:''}`;
+}
 const pct=(a,b)=>b?Math.round(a/b*100)+'%':'ยังไม่มี';
 const weak=s=>Object.entries(s.miss||{}).sort((a,b)=>b[1]-a[1]).map(([i])=>BY[i]).filter(Boolean).slice(0,5);
 const when=t=>t?new Date(t).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):'';
@@ -647,6 +661,7 @@ function redrawGame(){const s=$('tb')?.style.transform,c=$('clk')?.textContent;V
 const cw=()=>G.k==='quiz'?G.q.ws:G.o;
 const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=-1;dc='all';dq='';deck()},owner,
  lvgo:d=>lvgo(+d.v),lvcards:d=>{dl=+d.v;dc='all';dq='';deck()},swap:()=>{want=true;who()},who,sound,
+ weakp:()=>weakp(),wquiz:()=>{S.cat='weak';quiz()},wloop:d=>{const l=weakW(d.v||S.me).slice(0,12);if(V==='home')weakp(1);say(l.flatMap(w=>[w,w]),.7)},
  mus:()=>{S.mus=!S.mus;keep();musBtn();want2&&S.mus?vol(.1):tune();toast(S.mus?'เปิดเพลงแล้ว เพลงจะหยุดเองตอนเสียงจีนพูด':'ปิดเพลงแล้ว')},
  try:()=>{say(BY.greet1,.7);toast('ถ้าไม่ได้ยิน ให้เพิ่มเสียงเครื่อง และปิดโหมดเงียบ')},
  code:()=>{const c=$('cd').value.trim().toLowerCase();if(!c)return;S.code=c;keep();dlg.close();online()},
@@ -664,7 +679,7 @@ const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=
  poke:(d,b)=>{FX.boing();b.classList.remove('yay');void b.offsetWidth;b.classList.add('yay');burst(...at(b),10)},
  peek:()=>{G.pk=true;redrawGame()},
  hintr:()=>{G.hintR=true;redrawGame();say(G.o,.7)},
- ans:(d,b)=>{if(G.done)return;const c=G.ch[+d.i],ws=G.q.ws;clearInterval(tick);G.done=true;G.sel=c;G.right=c===ws;ws.forEach((w,i)=>{if(ws.length<2||c[i]!==w||G.right)rec('quiz',w,c[i]===w)});const xy=at(b);if(G.right){G.ok++;G.st=(G.st||0)+1;G.pr=pick(['เก่งมาก','ถูกเป๊ะ','สุดยอด','เยี่ยมไปเลย','หูดีมาก']);if(S.timer&&!G.late)G.fast++}else{G.st=0;G.no=pick(['เกือบแล้ว','ไม่เป็นไรนะ','คำนี้หลอกเก่ง','ฟังอีกทีได้']);G.bad.push(...ws.filter((w,i)=>c[i]!==w))}drawQ();if(G.right){FX.ok(G.st);burst(...xy,G.st%5?8:26);fire(G.st%5?G.st>2?3:2:6);if(G.st===3||G.st%5===0)splash('คอมโบ '+G.st)}else FX.no();later(ws,rt(),G.right?620:520);{const z=$('next').getBoundingClientRect();if(z.top<0||z.bottom>innerHeight)$('next').scrollIntoView({block:'center'})}},
+ ans:(d,b)=>{if(G.done)return;const c=G.ch[+d.i],ws=G.q.ws;clearInterval(tick);G.done=true;G.sel=c;G.right=c===ws;ws.forEach((w,i)=>{if(ws.length<2||c[i]!==w||G.right)rec('quiz',w,c[i]===w)});const xy=at(b);if(G.right){G.ok++;G.st=(G.st||0)+1;G.pr=pick(['เก่งมาก','ถูกเป๊ะ','สุดยอด','เยี่ยมไปเลย','หูดีมาก']);if(S.timer&&!G.late)G.fast++}else{G.st=0;G.no=pick(['เกือบแล้ว','ไม่เป็นไรนะ','คำนี้หลอกเก่ง','ฟังอีกทีได้']);G.bad.push(...ws.filter((w,i)=>c[i]!==w));const j=G.i+3,nx=G.qs[j];if(ws.length<2&&nx?.ws.length===1&&S.cat!=='weak'&&!(G.re??=[]).includes(ws[0])){G.re.push(ws[0]);if(!G.qs.slice(G.i+1).some(q=>q.ws[0]===ws[0]))nx.ws=ws}}drawQ();if(G.right){FX.ok(G.st);burst(...xy,G.st%5?8:26);fire(G.st%5?G.st>2?3:2:6);if(G.st===3||G.st%5===0)splash('คอมโบ '+G.st)}else FX.no();later(ws,rt(),G.right?620:520);{const z=$('next').getBoundingClientRect();if(z.top<0||z.bottom>innerHeight)$('next').scrollIntoView({block:'center'})}},
  tap:(d,b)=>{const c=BY[d.id];if(G.done||G.got.includes(c))return;
    if(G.o.includes(c)){G.got.push(c);if(G.got.length===G.o.length){clearInterval(tick);G.done=true;G.hintR=false;G.o.forEach(w=>rec('rush',w,!G.err.length));const xy=at(b);G.st=G.err.length?0:(G.st||0)+1;FX.ok(G.st+3);burst(...xy,G.err.length?10:16);if(!G.err.length)fire(3);if(!G.err.length){G.ok++;if(S.timer&&!G.late)G.fast++}else G.bad.push(...G.o);drawR();scrollTo(0,0)}else{FX.ok(G.got.length-1);burst(...at(b),7);redrawGame()}}
    else{FX.no();G.err.push(c);b.classList.add('shake','bad');setTimeout(()=>b.classList.remove('shake','bad'),700);const x=$('clk');if(x)x.textContent='ลูกค้าไม่ได้สั่ง “'+c.t+'” ลองฟังอีกครั้ง'}},
