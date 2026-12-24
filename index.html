@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>Aroy Dee Pattaya ✿Original Since 2011 ✿2011年创始老店 ★仅此一家</title>
-<meta name="theme-color" content="#d92b1c"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Aroy Dee Pattaya"><meta name="description" content="ฝึกฟังลูกค้าจีน สำหรับพนักงานร้านอาหารอร่อยดี"><meta property="og:type" content="website"><meta property="og:site_name" content="Aroy Dee Pattaya"><meta property="og:title" content="Aroy Dee Pattaya ✿Original Since 2011 ✿2011年创始老店 ★仅此一家"><meta property="og:description" content="ฝึกฟังลูกค้าจีน สำหรับพนักงาน"><meta property="og:image" content="https://beetassy.github.io/aroydee-staff/img/door.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d92b1c"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" sizes="512x512" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Aroy Dee Pattaya"><meta name="description" content="ฝึกฟังลูกค้าจีน สำหรับพนักงานร้านอาหารอร่อยดี"><meta property="og:type" content="website"><meta property="og:site_name" content="Aroy Dee Pattaya"><meta property="og:title" content="Aroy Dee Pattaya ✿Original Since 2011 ✿2011年创始老店 ★仅此一家"><meta property="og:description" content="ฝึกฟังลูกค้าจีน สำหรับพนักงาน"><meta property="og:image" content="https://beetassy.github.io/aroydee-staff/img/door.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#ffdcaa;--wall:#fff1d6;--pan:#fffaf0;--pan2:#fff;--line:#eba23a;--ink:#3a120c;--dim:#74341d;--yel:#d92b1c;--onyel:#fffaf0;--acc:#bd2114;--inset:#ffdf9f;--chi:#ffc07a;--ok:#8fe07a;--dark:#2a0c0a}
@@ -168,13 +168,14 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .set{display:flex;justify-content:space-between;gap:12px;align-items:center}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#f8e3c2;color:var(--dark);border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.fire{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}.ic{width:48px;height:48px;padding:0!important;display:grid;place-items:center;flex:none}.ic svg{width:26px;height:26px}.top-bar #mus[aria-pressed=true]{background:#ffe14d;color:#a31a0e;box-shadow:none}
 .scene{max-height:none!important}@media(min-width:700px){.scene{aspect-ratio:1400/446;background-position:50% 0}}@media(min-width:1240px){.scene{border-radius:0!important}.shop{margin:0!important;border-radius:0 0 24px 24px}}
 .kr .nb{border-radius:.35em;padding:0 .12em;transition:background .08s,color .08s}.kr .nb.on{background:#d92b1c;color:#fffaf0;box-shadow:0 0 0 .1em #d92b1c}.kr .nb.past{color:#1b7a3f}.night .kr .nb.on{background:#ffd062;color:#2a0c0a;box-shadow:0 0 0 .1em #ffd062}.night .kr .nb.past{color:#a4e38f}
 .ask .words .rd{font-size:clamp(26px,6.4vw,34px);line-height:1.55}.krs .rd{font-size:clamp(22px,5.4vw,28px)!important}
 .try{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;text-align:left;background:var(--pan);color:var(--ink);padding:12px 16px}.try>svg{width:40px;height:40px;color:var(--acc);flex:none}.try b{display:block}.try .rd{font-size:22px;color:var(--acc)}
 .shop{background:#d92b1c;color:#fffaf0;margin:0 calc(-1*max(16px,3vw));padding:10px 16px;text-align:center;font-size:17px;line-height:1.5}.shop b{font:500 22px/1.3 Mitr,sans-serif;display:block}.shop span{white-space:nowrap;margin:0 4px}@media(max-width:520px){header .big{font-size:18px}.steps{grid-auto-flow:row!important;grid-template-columns:repeat(8,minmax(0,1fr))!important}}
 </style></head><body>
-<div class="top-bar"><header><button id="back" class="line" data-a="home" hidden>กลับ</button><div class="big" id="ttl">Aroy Dee</div><button id="who" data-a="who">เลือกชื่อ</button><button class="line" data-a="sound">ตั้งค่า</button></header></div>
+<div class="top-bar"><header><button id="back" class="line" data-a="home" hidden>กลับ</button><div class="big" id="ttl">Aroy Dee</div><button id="who" data-a="who">เลือกชื่อ</button><button class="line ic" data-a="mus" id="mus" aria-label="เพลง"></button><button class="line ic" data-a="sound" aria-label="ตั้งค่า"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 9h10M23 9h4M5 23h4M17 23h10"/><circle cx="19" cy="9" r="4"/><circle cx="13" cy="23" r="4"/></svg></button></header></div>
 <main id="m"><p>กำลังเปิดเกมฝึกฟัง…</p></main>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 <script src="config.js"></script><script src="data.js"></script><script src="timing.js"></script>
@@ -187,7 +188,7 @@ const pick=a=>a[Math.random()*a.length|0];
 
 /* ---------- saved state (this device only) ---------- */
 const KEY='aroydee-listen-v1';
-let S={me:'',staff:{},log:[],custom:[],zh:true,py:true,blind:true,rate:1,lr:{},fx:true,kr:true,night:false,mean:true,voice:0,mix:true,timer:false,cat:'core',qk:'tha',trk:'s'};
+let S={me:'',staff:{},log:[],custom:[],zh:true,py:true,blind:true,rate:1,lr:{},fx:true,mus:true,kr:true,night:false,mean:true,voice:0,mix:true,timer:false,cat:'core',qk:'tha',trk:'s'};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 if(!(S.av>1)){S.voice=4;S.av=2}S.lr??={};S.night=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()};
@@ -300,7 +301,7 @@ const CLEAR=4;
 function newVoice(auto){const n=NV+devs.length;let v;do v=Math.random()*n|0;while(n>1&&v===S.voice);if(auto){if(lvl()?.c)v=CLEAR;else if(v>=NV||Math.random()<.35)v=CLEAR}S.voice=v;save();return v}
 // iPad and iPhone only allow later automatic sound from a player that was started by a tap
 let un=false;
-const unlock=()=>{if(un)return;un=true;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume()}catch(e){}if(!A.src){A.src='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';A.play().catch(()=>{})}};
+const unlock=()=>{if(un)return;un=true;try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();tune()}catch(e){}if(!A.src){A.src='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';A.play().catch(()=>{})}};
 addEventListener('click',unlock,true);
 const say1=(w,rate,my,v)=>new Promise(async done=>{
   const dev=()=>{
@@ -318,7 +319,7 @@ const say1=(w,rate,my,v)=>new Promise(async done=>{
   }catch(e){if(my!==tok||e?.name==='AbortError')return done(true);if(e?.name==='NotAllowedError'){toast('แตะปุ่มฟังอีกครั้งเพื่อเปิดเสียง');return done(true)}dev()}
 });
 async function say(ws,rate=rt(),v=S.voice){
-  const my=++tok;try{A.pause();speechSynthesis.cancel()}catch(e){}
+  const my=++tok;talk(true);try{A.pause();speechSynthesis.cancel()}catch(e){}
   document.querySelectorAll('.listen').forEach(b=>b.classList.add('on'));
   for(const w of[].concat(ws)){
     const ok=await say1(w,rate,my,v);
@@ -326,7 +327,7 @@ async function say(ws,rate=rt(),v=S.voice){
     if(!ok){toast(w.n<0?'คำที่นำเข้าเองต้องใช้เสียงภาษาจีนของเครื่อง ซึ่งเครื่องนี้ยังไม่มี':'เปิดเสียงไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง');break}
     await new Promise(r=>setTimeout(r,280));if(my!==tok)return;
   }
-  document.querySelectorAll('.listen').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.listen').forEach(b=>b.classList.remove('on'));talk(false);
 }
 // the Thai reading lights up word by word, following the clock of the sound itself
 let KR=null;
@@ -335,7 +336,23 @@ function step(){
   const k=KR;if(!k)return;const c=A.currentTime*100,end=A.ended||c>=k.t.at(-1)+12;let i=-1;if(!end)while(i+2<k.t.length&&k.t[i+1]<=c+4)i++;
   document.querySelectorAll('.kr').forEach(e=>{const me=e.dataset.t===k.w.th;[...e.querySelectorAll('.nb:not(.dot)')].forEach((s,j)=>{s.classList.toggle('on',me&&!end&&j===i);s.classList.toggle('past',me&&!end&&j<i)})});
   if(end||A.paused&&c>0&&A.ended)KR=null;else requestAnimationFrame(step)}
-const hush=()=>{KR=null;tok++;try{A.pause();speechSynthesis.cancel()}catch(e){}};
+// music: stops while Chinese is spoken, comes back softly afterwards
+const TUNE={song1:31.475409836065573,song2:29.09090909090909,song3:34.285714285714285},MB={};let mu=null,mg=null,want2='',talking=false;
+const lvlMu=()=>talking||!S.mus?0:V==='quiz'||V==='rush'?.2:.34;
+function vol(sec){if(mg)try{const t=AC.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setTargetAtTime(lvlMu(),t+(talking?0:.25),sec)}catch(e){}}
+const talk=x=>{talking=x;vol(x?.03:.35)};
+async function tune(){
+  const n=V==='rush'?'song2':V==='quiz'?'song3':'song1';if(!AC||!S.mus)return vol(.05);
+  if(want2===n)return vol(.3);want2=n;
+  try{const b=await(MB[n]??=fetch('audio/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(d=>new Promise((y,x)=>AC.decodeAudioData(d,y,x))).catch(e=>{delete MB[n];throw e}));
+    if(want2!==n)return;try{mu?.stop()}catch(e){}
+    mg??=(()=>{const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);return g})();
+    mu=AC.createBufferSource();mu.buffer=b;mu.loop=true;mu.loopStart=.2;mu.loopEnd=.2+TUNE[n];mu.connect(mg);mu.start();vol(.3)}catch(e){if(want2===n)want2=''}
+}
+const musBtn=()=>{const b=$('mus');b.setAttribute('aria-pressed',S.mus);b.innerHTML=`<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M12 6l15-3v18a4.500 4 0 1 1-3-3.700V9.500l-9 1.800V24a4.500 4 0 1 1-3-3.700z"/>${S.mus?'':'<path d="M4 4l24 24" stroke="currentColor" stroke-width="3.500" stroke-linecap="round"/>'}</svg>`};
+document.addEventListener('visibilitychange',()=>{try{document.hidden?AC?.suspend():AC?.resume()}catch(e){}});
+addEventListener('click',()=>{if(AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+const hush=()=>{KR=null;talk(false);tok++;try{A.pause();speechSynthesis.cancel()}catch(e){}};
 let tt;function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,4200)}
 
 /* ---------- rewards: short chimes made in the page, flying food, stars ---------- */
@@ -344,8 +361,29 @@ function notes(ns,type='triangle',vol=.16){
   if(!S.fx||!AC)return;try{AC.resume?.();let t=AC.currentTime+.02;
   for(const[f,d]of ns){for(const[m,g]of[[1,vol],[2,vol*.25]]){const o=AC.createOscillator(),a=AC.createGain();o.type=type;o.frequency.value=f*m;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.012);a.gain.exponentialRampToValueAtTime(.0008,t+d*2.4);o.connect(a).connect(AC.destination);o.start(t);o.stop(t+d*2.5)}t+=d}}catch(e){}
 }
-const FX={pop:()=>notes([[880,.03]],'sine',.05),boing:()=>notes([[392,.06],[523,.06],[784,.1]],'sine',.14),combo:()=>notes([[784,.07],[988,.07],[1175,.07],[1568,.22]],'triangle',.13),ok:n=>{const k=2**(Math.min(n,8)/12);notes([[659*k,.085],[784*k,.085],[1047*k,.2]])},no:()=>notes([[311,.13],[247,.2]],'sine',.13),
+const FX={pop:()=>notes([[880,.03]],'sine',.05),boing:()=>notes([[392,.06],[523,.06],[784,.1]],'sine',.14),combo:()=>notes([[784,.07],[988,.07],[1175,.07],[1568,.22]],'triangle',.13),ok:n=>{const k=2**(Math.min(n,8)/12);notes([[659*k,.085],[784*k,.085],[1047*k,.2]])},no:()=>slide([[420,300,.16],[330,200,.3]]),
  win:()=>notes([[523,.12],[659,.12],[784,.12],[1047,.22],[784,.12],[1047,.4]],'triangle',.18)};
+function slide(ns){if(!S.fx||!AC)return;try{let t=AC.currentTime+.02;for(const[a,b,d]of ns){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.13,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9}}catch(e){}}
+let NB;function puff(at,dur,freq,v){if(!S.fx||!AC)return;try{NB??=(()=>{const b=AC.createBuffer(1,AC.sampleRate,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})();
+  const t=AC.currentTime+at,s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=NB;f.type='bandpass';f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(freq*.35,t+dur);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(AC.destination);s.start(t,Math.random()*.5,dur)}catch(e){}}
+const clap=()=>{for(let i=0;i<46;i++)puff(.1+Math.random()*1.5,.05,1300+Math.random()*900,.12)};
+// fireworks
+const FC=['#ff3b30','#ffd60a','#ff9f0a','#30d158','#0a84ff','#ff375f','#bf5af2','#ffffff'];let fc=null,fp=[],fr=0;
+function fire(n){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(!fc){fc=document.createElement('canvas');fc.className='fire';document.body.append(fc)}
+  const q=Math.min(devicePixelRatio||1,2);fc.width=innerWidth*q;fc.height=innerHeight*q;const now=performance.now();
+  for(let i=0;i<n;i++){const x=innerWidth*(.12+Math.random()*.76),y=innerHeight*(.12+Math.random()*.32),t0=now+i*(n>4?230:150);fp.push({k:'up',x,y,x0:x+(Math.random()-.5)*80,t0,d:300,c:pick(FC)});puff((t0-now+290)/1000,.32,520+Math.random()*300,n>4?.3:.24)}
+  if(!fr)fr=requestAnimationFrame(spark)
+}
+function spark(now){
+  const g=fc.getContext('2d'),q=fc.width/innerWidth;g.setTransform(q,0,0,q,0,0);g.clearRect(0,0,innerWidth,innerHeight);g.lineCap='round';const nx=[];
+  for(const p of fp){const a=(now-p.t0)/p.d;if(a<0){nx.push(p);continue}
+    if(p.k==='up'){if(a<1){const e=1-(1-a)**2,y=innerHeight+(p.y-innerHeight)*e,x=p.x0+(p.x-p.x0)*e;g.strokeStyle=p.c;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x-(p.x-p.x0)*.05,y+34);g.stroke();nx.push(p)}
+      else{const c2=pick(FC),R=Math.min(innerWidth,innerHeight)*(.2+Math.random()*.12);for(let i=0;i<54;i++){const z=i/54*6.283+Math.random()*.1,v=R*(i%3?1:.55)*(.85+Math.random()*.3);nx.push({k:'s',x:p.x,y:p.y,vx:Math.cos(z)*v,vy:Math.sin(z)*v,t0:now,d:850+Math.random()*450,c:i%3?p.c:c2})}}}
+    else if(a<1){const e=1-(1-a)**3,h=1-(1-Math.max(0,a-.09))**3,G=90*a*a,H=90*Math.max(0,a-.09)**2;g.globalAlpha=1-a*a;g.strokeStyle=p.c;g.lineWidth=4.500*(1-a)+1;g.beginPath();g.moveTo(p.x+p.vx*h,p.y+p.vy*h+H);g.lineTo(p.x+p.vx*e,p.y+p.vy*e+G);g.stroke();g.globalAlpha=1;nx.push(p)}}
+  fp=nx;if(fp.length)fr=requestAnimationFrame(spark);else{fr=0;fc.remove();fc=null}
+}
 const YUM=['glowing-star','shrimp','hot-pepper','lemon','crab','pizza','watermelon','mango','party-popper'];
 function burst(x,y,n){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -389,7 +427,7 @@ function board(again){
 
 /* ---------- screens ---------- */
 let V='home',G=null,tick;
-function show(v,t){V=v;clearInterval(tick);$('back').hidden=v==='home';$('ttl').textContent=t||'Aroy Dee';$('who').textContent=S.me||'เลือกชื่อ';scrollTo(0,0)}
+function show(v,t){V=v;tune();musBtn();clearInterval(tick);$('back').hidden=v==='home';$('ttl').textContent=t||'Aroy Dee';$('who').textContent=S.me||'เลือกชื่อ';scrollTo(0,0)}
 function home(){
   hush();G=null;show('home');
   m.innerHTML=`<div class="home">${scene()}<div class="shop"><b>Aroy Dee Pattaya</b> <span>✿Original Since 2011</span> <span lang="zh-CN">✿2011年创始老店</span> <span lang="zh-CN">★仅此一家</span></div>
@@ -555,7 +593,7 @@ function finish(){
   if(ex){const T=TR[G.trk],s=S.staff[me()]??=blank(),r=(s[T.key]??={})[T.lv[L].id]??={best:0,tries:0};r.tries++;r.best=Math.max(r.best,G.ok);if(pass&&!r.at){r.at=Date.now();first=true;if(done(me(),G.trk)===T.lv.length)s[T.grad]=Date.now()}}
   endRound(ex?(G.trk==='o'?'อ่านและฟัง ':'')+'Level '+(L+1):q?'ฟังแล้วจิ้ม':'รับออเดอร์ด่วน',G.ok,n,sec);show('end','สรุปคะแนน');
   const bad=[...new Set(G.bad)],star=G.ok>=n*.95?3:G.ok>=n*.8?2:G.ok>=n*.5?1:0;
-  if(star>1){FX.win();burst(innerWidth/2,innerHeight*.35,first&&S.staff[me()][TR[G.trk].grad]?60:34)}
+  if(star>1){FX.win();clap();fire(first?10:7);burst(innerWidth/2,innerHeight*.35,first&&S.staff[me()][TR[G.trk].grad]?60:34)}
   m.innerHTML=`<div class="score">${mas(star>1?'yay':'hi','big-mas')}<div class="stars" role="img" aria-label="ได้ ${star} ดาว">${[1,2,3].map(k=>`<svg viewBox="0 0 32 32" class="${k<=star?'on':''}">${ico('glowing-star')}</svg>`).join('')}</div><div class="big">${G.ok}/${n}</div><h2>${ex?(pass?(first&&S.staff[me()][TR[G.trk].grad]?esc(me())+' จบหลักสูตรแล้ว ยินดีด้วย':'ผ่าน Level '+(L+1)+' แล้ว'):'อีก '+(need(L,G.trk)-G.ok)+' ข้อก็ผ่านแล้ว ลองอีกรอบนะ'):G.ok===n?'ถูกหมดเลย เก่งมาก':G.ok>=n*.7?'ดีมาก เกือบครบแล้ว':'ค่อยๆ ฟังซ้ำ เดี๋ยวก็ชินหู'}</h2>${S.timer?`<p>ตอบทันเวลา ${G.fast} ${q?'ข้อ':'โต๊ะ'}</p>`:''}
   ${S.me?(()=>{const l=rank(),x=l.find(y=>y.n===S.me),up=l.filter(y=>y.p>x.p).pop();return`<button class="podium" data-a="board">${x.p?`<span class="pod">${medal(x.k)}</span>`:''}<span class="big">ได้เพิ่ม ${x.p-was} คะแนน รวม ${x.p}</span><span>${up?'อีก '+(up.p-x.p)+' คะแนน จะทัน '+esc(up.n):x.p?'นำอยู่ที่ 1':''}</span><span class="more">ดูอันดับทุกคน</span></button>`})():''}
   ${ex?steps(me()).replace('class="steps"','class="steps" style="width:min(100%,520px)"'):''}<div class="row">${ex?(pass&&L<LV().length-1?`<button class="pri" data-a="lvgo" data-v="${L+1}">ไป Level ${L+2}</button>`:`<button class="pri" data-a="lvgo" data-v="${L}">สอบอีกรอบ</button>`)+'<button data-a="course">ดูทุก Level</button>':`<button class="pri" data-a="${G.k}">เล่นอีกรอบ</button>`}<button data-a="home">หน้าแรก</button></div></div>
@@ -608,6 +646,7 @@ function redrawGame(){const s=$('tb')?.style.transform,c=$('clk')?.textContent;V
 const cw=()=>G.k==='quiz'?G.q.ws:G.o;
 const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=-1;dc='all';dq='';deck()},owner,
  lvgo:d=>lvgo(+d.v),lvcards:d=>{dl=+d.v;dc='all';dq='';deck()},swap:()=>{want=true;who()},who,sound,
+ mus:()=>{S.mus=!S.mus;keep();musBtn();want2&&S.mus?vol(.1):tune();toast(S.mus?'เปิดเพลงแล้ว เพลงจะหยุดเองตอนเสียงจีนพูด':'ปิดเพลงแล้ว')},
  try:()=>{say(BY.greet1,.7);toast('ถ้าไม่ได้ยิน ให้เพิ่มเสียงเครื่อง และปิดโหมดเงียบ')},
  code:()=>{const c=$('cd').value.trim().toLowerCase();if(!c)return;S.code=c;keep();dlg.close();online()},
  close:()=>{want=false;dlg.close()},
@@ -624,9 +663,9 @@ const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=
  poke:(d,b)=>{FX.boing();b.classList.remove('yay');void b.offsetWidth;b.classList.add('yay');burst(...at(b),10)},
  peek:()=>{G.pk=true;redrawGame()},
  hintr:()=>{G.hintR=true;redrawGame();say(G.o,.7)},
- ans:(d,b)=>{if(G.done)return;const c=G.ch[+d.i],ws=G.q.ws;clearInterval(tick);G.done=true;G.sel=c;G.right=c===ws;ws.forEach((w,i)=>{if(ws.length<2||c[i]!==w||G.right)rec('quiz',w,c[i]===w)});const xy=at(b);if(G.right){G.ok++;G.st=(G.st||0)+1;G.pr=pick(['เก่งมาก','ถูกเป๊ะ','สุดยอด','เยี่ยมไปเลย','หูดีมาก']);if(S.timer&&!G.late)G.fast++}else{G.st=0;G.no=pick(['เกือบแล้ว','ไม่เป็นไรนะ','คำนี้หลอกเก่ง','ฟังอีกทีได้']);G.bad.push(...ws.filter((w,i)=>c[i]!==w))}drawQ();if(G.right){FX.ok(G.st);burst(...xy,G.st%5?14:34);if(G.st===3||G.st%5===0)splash('คอมโบ '+G.st)}else FX.no();later(ws,rt(),G.right?620:520);{const z=$('next').getBoundingClientRect();if(z.top<0||z.bottom>innerHeight)$('next').scrollIntoView({block:'center'})}},
+ ans:(d,b)=>{if(G.done)return;const c=G.ch[+d.i],ws=G.q.ws;clearInterval(tick);G.done=true;G.sel=c;G.right=c===ws;ws.forEach((w,i)=>{if(ws.length<2||c[i]!==w||G.right)rec('quiz',w,c[i]===w)});const xy=at(b);if(G.right){G.ok++;G.st=(G.st||0)+1;G.pr=pick(['เก่งมาก','ถูกเป๊ะ','สุดยอด','เยี่ยมไปเลย','หูดีมาก']);if(S.timer&&!G.late)G.fast++}else{G.st=0;G.no=pick(['เกือบแล้ว','ไม่เป็นไรนะ','คำนี้หลอกเก่ง','ฟังอีกทีได้']);G.bad.push(...ws.filter((w,i)=>c[i]!==w))}drawQ();if(G.right){FX.ok(G.st);burst(...xy,G.st%5?8:26);fire(G.st%5?G.st>2?3:2:6);if(G.st===3||G.st%5===0)splash('คอมโบ '+G.st)}else FX.no();later(ws,rt(),G.right?620:520);{const z=$('next').getBoundingClientRect();if(z.top<0||z.bottom>innerHeight)$('next').scrollIntoView({block:'center'})}},
  tap:(d,b)=>{const c=BY[d.id];if(G.done||G.got.includes(c))return;
-   if(G.o.includes(c)){G.got.push(c);if(G.got.length===G.o.length){clearInterval(tick);G.done=true;G.hintR=false;G.o.forEach(w=>rec('rush',w,!G.err.length));const xy=at(b);G.st=G.err.length?0:(G.st||0)+1;FX.ok(G.st+3);burst(...xy,G.err.length?10:24);if(!G.err.length){G.ok++;if(S.timer&&!G.late)G.fast++}else G.bad.push(...G.o);drawR();scrollTo(0,0)}else{FX.ok(G.got.length-1);burst(...at(b),7);redrawGame()}}
+   if(G.o.includes(c)){G.got.push(c);if(G.got.length===G.o.length){clearInterval(tick);G.done=true;G.hintR=false;G.o.forEach(w=>rec('rush',w,!G.err.length));const xy=at(b);G.st=G.err.length?0:(G.st||0)+1;FX.ok(G.st+3);burst(...xy,G.err.length?10:16);if(!G.err.length)fire(3);if(!G.err.length){G.ok++;if(S.timer&&!G.late)G.fast++}else G.bad.push(...G.o);drawR();scrollTo(0,0)}else{FX.ok(G.got.length-1);burst(...at(b),7);redrawGame()}}
    else{FX.no();G.err.push(c);b.classList.add('shake','bad');setTimeout(()=>b.classList.remove('shake','bad'),700);const x=$('clk');if(x)x.textContent='ลูกค้าไม่ได้สั่ง “'+c.t+'” ลองฟังอีกครั้ง'}},
  next:()=>{G.i++;G.hintR=false;if(G.k==='quiz')G.i<G.qs.length?ask():finish();else G.i<8?seat():finish()},
  dc:d=>{dc=d.v;const x=$('dcs').scrollLeft;cards();$('dcs').scrollLeft=x},
