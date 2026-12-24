@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#d92b1c"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png"><meta name="apple-mobile-web-app-title" content="Aroy Dee Pattaya"><meta name="description" content="ฝึกฟังลูกค้าจีน สำหรับพนักงานร้านอาหารอร่อยดี"><meta property="og:type" content="website"><meta property="og:site_name" content="Aroy Dee Pattaya"><meta property="og:title" content="Aroy Dee Pattaya ✿Original Since 2011 ✿2011年创始老店 ★仅此一家"><meta property="og:description" content="ฝึกฟังลูกค้าจีน สำหรับพนักงาน"><meta property="og:image" content="https://beetassy.github.io/aroydee-staff/img/door.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Anuphan:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--bg:#ffb03a;--wall:#fff1d6;--pan:#fffaf0;--pan2:#fff;--line:#eba23a;--ink:#3a120c;--dim:#74341d;--yel:#d92b1c;--onyel:#fffaf0;--acc:#bd2114;--inset:#ffdf9f;--chi:#ffc07a;--ok:#8fe07a;--dark:#2a0c0a}
+:root{color-scheme:light;--bg:#ffdcaa;--wall:#fff1d6;--pan:#fffaf0;--pan2:#fff;--line:#eba23a;--ink:#3a120c;--dim:#74341d;--yel:#d92b1c;--onyel:#fffaf0;--acc:#bd2114;--inset:#ffdf9f;--chi:#ffc07a;--ok:#8fe07a;--dark:#2a0c0a}
 .night{color-scheme:dark;--onyel:#2a0c0a;--acc:#ffd062;--inset:#2a0c0a;--bg:#34110f;--wall:#4a1a15;--pan:#54221a;--pan2:#6d3024;--line:#8a4634;--ink:#fff2de;--dim:#f0cba8;--yel:#ffd062;--chi:#ff7d5c;--ok:#a4e38f;--dark:#2a0c0a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -168,6 +168,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 .set{display:flex;justify-content:space-between;gap:12px;align-items:center}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#f8e3c2;color:var(--dark);border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.scene{max-height:none!important}@media(min-width:700px){.scene{aspect-ratio:1400/446;background-position:50% 0}}@media(min-width:1240px){.scene{border-radius:0!important}.shop{margin:0!important;border-radius:0 0 24px 24px}}
 .kr .nb{border-radius:.35em;padding:0 .12em;transition:background .08s,color .08s}.kr .nb.on{background:#d92b1c;color:#fffaf0;box-shadow:0 0 0 .1em #d92b1c}.kr .nb.past{color:#1b7a3f}.night .kr .nb.on{background:#ffd062;color:#2a0c0a;box-shadow:0 0 0 .1em #ffd062}.night .kr .nb.past{color:#a4e38f}
 .ask .words .rd{font-size:clamp(26px,6.4vw,34px);line-height:1.55}.krs .rd{font-size:clamp(22px,5.4vw,28px)!important}
 .try{display:flex;align-items:center;gap:14px;width:100%;margin:0 0 12px;text-align:left;background:var(--pan);color:var(--ink);padding:12px 16px}.try>svg{width:40px;height:40px;color:var(--acc);flex:none}.try b{display:block}.try .rd{font-size:22px;color:var(--acc)}
@@ -188,7 +189,7 @@ const pick=a=>a[Math.random()*a.length|0];
 const KEY='aroydee-listen-v1';
 let S={me:'',staff:{},log:[],custom:[],zh:true,py:true,blind:true,rate:1,lr:{},fx:true,kr:true,night:false,mean:true,voice:0,mix:true,timer:false,cat:'core',qk:'tha',trk:'s'};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-if(!(S.av>1)){S.voice=4;S.av=2}S.lr??={};
+if(!(S.av>1)){S.voice=4;S.av=2}S.lr??={};S.night=false;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}push()};
 
 // names set by the shop; each person keeps a separate score and level
@@ -597,7 +598,7 @@ function who(){
 }
 function sound(){
   const all=[...Array(NV+devs.length).keys()];
-  dlg.innerHTML=`<h2>ตั้งค่า</h2><div class="stack">${seg()}<button data-a="rv">สุ่มเสียงพูด</button>${all.map(i=>`<button data-a="voice" data-v="${i}" aria-pressed="${S.voice===i}">${esc(vname(i))}</button>`).join('')}<button data-a="tog" data-k="mix" aria-pressed="${S.mix}">เปลี่ยนคนพูดเองทุกข้อ: ${S.mix?'เปิด':'ปิด'}</button><button data-a="tog" data-k="fx" aria-pressed="${S.fx}">เสียงตอนตอบถูก: ${S.fx?'เปิด':'ปิด'}</button><button data-a="tog" data-k="night" aria-pressed="${S.night}">สีเข้ม สำหรับที่มืด: ${S.night?'เปิด':'ปิด'}</button><h2 style="margin:8px 0 0">การแสดงผล</h2><div class="row">${tog('kr','คำอ่านไทย')}${tog('zh','ตัวจีน')}${tog('py','พินอิน')}</div><p class="note">ทุกเสียงเป็นจีนกลางมาตรฐาน ต่างกันที่คนพูด</p><button class="line" data-a="close">ปิด</button></div>`;if(!dlg.open)dlg.showModal();
+  dlg.innerHTML=`<h2>ตั้งค่า</h2><div class="stack">${seg()}<button data-a="rv">สุ่มเสียงพูด</button>${all.map(i=>`<button data-a="voice" data-v="${i}" aria-pressed="${S.voice===i}">${esc(vname(i))}</button>`).join('')}<button data-a="tog" data-k="mix" aria-pressed="${S.mix}">เปลี่ยนคนพูดเองทุกข้อ: ${S.mix?'เปิด':'ปิด'}</button><button data-a="tog" data-k="fx" aria-pressed="${S.fx}">เสียงตอนตอบถูก: ${S.fx?'เปิด':'ปิด'}</button><h2 style="margin:8px 0 0">การแสดงผล</h2><div class="row">${tog('kr','คำอ่านไทย')}${tog('zh','ตัวจีน')}${tog('py','พินอิน')}</div><p class="note">ทุกเสียงเป็นจีนกลางมาตรฐาน ต่างกันที่คนพูด</p><button class="line" data-a="close">ปิด</button></div>`;if(!dlg.open)dlg.showModal();
 }
 const theme=()=>document.documentElement.classList.toggle('night',!!S.night);theme();
 const redraw=()=>{theme();if(dlg.open){if(dlg.querySelector('.seg'))sound();if(V==='quiz'||V==='rush')redrawGame();else if(V==='deck')cards();return}
