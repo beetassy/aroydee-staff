@@ -169,6 +169,7 @@ dialog h2{font-size:24px;margin-bottom:12px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#f8e3c2;color:var(--dark);border-radius:18px;padding:12px 18px;width:max-content;max-width:calc(100vw - 32px);z-index:9;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .fire{position:fixed;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}.ic{width:48px;height:48px;padding:0!important;display:grid;place-items:center;flex:none}.ic svg{width:26px;height:26px}.top-bar #mus[aria-pressed=true]{background:#ffe14d;color:#a31a0e;box-shadow:none}
+.notme{margin:0 0 12px}
 .scene{max-height:none!important}@media(min-width:700px){.scene{aspect-ratio:1400/446;background-position:50% 0}}@media(min-width:1240px){.scene{border-radius:0!important}.shop{margin:0!important;border-radius:0 0 24px 24px}}
 .kr .nb{border-radius:.35em;padding:0 .12em;transition:background .08s,color .08s}.kr .nb.on{background:#d92b1c;color:#fffaf0;box-shadow:0 0 0 .1em #d92b1c}.kr .nb.past{color:#1b7a3f}.night .kr .nb.on{background:#ffd062;color:#2a0c0a;box-shadow:0 0 0 .1em #ffd062}.night .kr .nb.past{color:#a4e38f}
 .ask .words .rd{font-size:clamp(26px,6.4vw,34px);line-height:1.55}.krs .rd{font-size:clamp(22px,5.4vw,28px)!important}
@@ -431,7 +432,7 @@ function show(v,t){V=v;tune();musBtn();clearInterval(tick);$('back').hidden=v===
 function home(){
   hush();G=null;show('home');
   m.innerHTML=`<div class="home">${scene()}<div class="shop"><b>Aroy Dee Pattaya</b> <span>✿Original Since 2011</span> <span lang="zh-CN">✿2011年创始老店</span> <span lang="zh-CN">★仅此一家</span></div>
-  <div class="hey">${mas()}<div><h1>${S.me?'สวัสดี '+esc(S.me):'สวัสดีทีมอร่อยดี'}</h1><p>${pick(HEY)}</p></div></div>
+  <div class="hey">${mas()}<div><h1>${S.me?'สวัสดี '+esc(S.me):'สวัสดีทีมอร่อยดี'}</h1><p>${pick(HEY)}</p></div></div>${S.me?`<button class="line notme" data-a="who">ไม่ใช่ ${esc(S.me)}? แตะเปลี่ยนชื่อ</button>`:'<button class="pri notme" data-a="who">แตะเลือกชื่อก่อนเล่น</button>'}
   <button class="try" data-a="try">${SPK}<span><b>แตะลองเสียง</b><span class="rd">${rd(BY.greet1.th)}</span></span></button>
   ${strip()}
   <div class="modes">
@@ -502,7 +503,7 @@ const steps=(n,t=S.trk)=>`<div class="steps" role="img" aria-label="ผ่าน
 const LONG=['order','long1','long2'];
 const BADGE={s:{0:'cooking',1:'bubble-tea',2:'money-bag',3:'curry-rice',4:'cut-of-meat',5:'chopsticks',10:'speech-balloon',6:'clinking-beer-mugs',7:'shallow-pan-of-food',11:'pizza',8:'ear',12:'memo',13:'sos-button',14:'rocket',9:'crown'},o:{0:'open-book',1:'tropical-drink',2:'steaming-bowl',3:'fish',4:'headphone',5:'hot-beverage',6:'bento-box',7:'fried-shrimp',8:'speaking-head',11:'megaphone',9:'face-savoring-food',12:'high-voltage',13:'rocket',10:'graduation-cap'}};
 const ban=(f,y)=>`<div class="ban" role="img" aria-label="ร้านอร่อยดี พัทยา" style="background-image:url(${sheet(f)});background-position:50% ${y}%"></div>`;
-let want=false;
+let want=false,todo=null;
 function course(){
   hush();G=null;if(!S.me){want=true;return who()}
   show('course','เรียนตาม Level');const n=S.me,now=LV().findIndex((_,i)=>!won(n,i));
@@ -632,7 +633,7 @@ async function exp(k){
   else{const d=await window.claude?.use?.('downloads');if(d&&b.isConnected){b.hidden=false;b.onclick=()=>d.save({filename:fn,data:blob}).then(()=>toast('บันทึกแล้ว')).catch(()=>toast('ยังไม่ได้บันทึก ใช้ปุ่มคัดลอกแทนได้'))}}
 }
 function who(){
-  dlg.innerHTML=`<h2>ใครกำลังเล่น</h2><div class="stack"><div class="names">${Object.keys(S.staff).filter(n=>n!=='ยังไม่ระบุชื่อ').map(n=>`<button data-a="im" data-v="${esc(n)}" aria-pressed="${S.me===n}">${esc(n)}</button>`).join('')}</div><label for="nm">เพิ่มชื่อใหม่</label><input id="nm" maxlength="24" autocomplete="off"><button class="pri" data-a="addme">ใช้ชื่อนี้</button><button class="line" data-a="close">ปิด</button></div>`;dlg.showModal();
+  dlg.innerHTML=`<h2>แตะชื่อของตัวเอง</h2><div class="stack"><p class="note">เลือกครั้งเดียว เครื่องนี้จะจำไว้ให้</p><div class="names">${Object.keys(S.staff).filter(n=>n!=='ยังไม่ระบุชื่อ').map(n=>`<button data-a="im" data-v="${esc(n)}" aria-pressed="${S.me===n}">${esc(n)}</button>`).join('')}</div><label for="nm">เพิ่มชื่อใหม่</label><input id="nm" maxlength="24" autocomplete="off"><button class="pri" data-a="addme">ใช้ชื่อนี้</button><button class="line" data-a="close">ปิด</button></div>`;dlg.showModal();
 }
 function sound(){
   const all=[...Array(NV+devs.length).keys()];
@@ -673,9 +674,9 @@ const ACT={home,board:()=>board(),quizset,rushset,quiz,rush,course,deck:()=>{dl=
  im:d=>{S.me=d.v;named()},
  trk:d=>{S.trk=d.v;save();course()},qk:d=>{S.qk=d.v;save();const y=scrollY;quizset();scrollTo(0,y)},
  addme:()=>{const n=$('nm').value.replace(/^[=+\-@'\s]+/,'').trim();if(!n)return $('nm').focus();S.me=n;S.staff[n]??=blank();named()}};
-function named(){S.trk=Object.keys(S.staff[S.me]?.ow||{}).length&&!Object.keys(S.staff[S.me]?.lv||{}).length?'o':'s';save();dlg.close();$('who').textContent=S.me;if(want||V==='course')course();else if(V==='home')home();else if(V==='owner')owner();else if(V==='board')board(1);want=false}
-dlg.addEventListener('close',()=>{want=false});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(!['ans','tap','poke','try','one','again','rate'].includes(b.dataset.a))FX.pop();ACT[b.dataset.a]?.(b.dataset,b)}});
+function named(){const go=todo;todo=null;S.trk=Object.keys(S.staff[S.me]?.ow||{}).length&&!Object.keys(S.staff[S.me]?.lv||{}).length?'o':'s';save();dlg.close();$('who').textContent=S.me;if(want||V==='course')course();else if(V==='home')home();else if(V==='owner')owner();else if(V==='board')board(1);want=false;go?.()}
+dlg.addEventListener('close',()=>{want=false;if(!S.me)todo=null});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled){if(!['ans','tap','poke','try','one','again','rate'].includes(b.dataset.a))FX.pop();if(!S.me&&['quizset','rushset','quiz','rush','lvgo'].includes(b.dataset.a)){const d={...b.dataset};who();todo=()=>ACT[d.a](d);return}ACT[b.dataset.a]?.(b.dataset,b)}});
 addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')ACT.addme()});
 
 load();
